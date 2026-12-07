@@ -3,7 +3,7 @@
  * Обычный массив рядом со страницей: правьте руками, app.js прочитает.
  *   num + letter — место в программе (раздел и буква шага);
  *   section      — номер раздела, по нему собираются заголовки групп;
- *   place        — категория: «Юниоры»;
+ *   sectionShort — короткое имя раздела для фильтра;
  *   date         — ISO-дата, pages и size — для строки метаданных;
  *   cover        — миниатюра первой страницы, file — сам PDF.
  */
@@ -21,7 +21,6 @@ window.FILES = [
     pages: 6,
     size: 437995,
     type: "PDF",
-    place: "Юниоры",
     cover: "files/covers/01.jpg",
     file: "files/1. Создание загрузочного.pdf"
   },
@@ -38,7 +37,6 @@ window.FILES = [
     pages: 2,
     size: 203353,
     type: "PDF",
-    place: "Юниоры",
     cover: "files/covers/02.jpg",
     file: "files/2. Подготовка физической инфраструктуры.pdf"
   },
@@ -55,7 +53,6 @@ window.FILES = [
     pages: 7,
     size: 1016297,
     type: "PDF",
-    place: "Юниоры",
     cover: "files/covers/03.jpg",
     file: "files/3. Установка ОС Альт Виртуализация a. Установка ОС Альт Виртуализация на ПК без ОС.pdf"
   },
@@ -72,7 +69,6 @@ window.FILES = [
     pages: 4,
     size: 763655,
     type: "PDF",
-    place: "Юниоры",
     cover: "files/covers/04.jpg",
     file: "files/3. Установка ОС Альт Виртуализация b. Проверка подключения к node1 через веб-интерфейс.pdf"
   },
@@ -89,7 +85,6 @@ window.FILES = [
     pages: 4,
     size: 670607,
     type: "PDF",
-    place: "Юниоры",
     cover: "files/covers/05.jpg",
     file: "files/3. Установка ОС Альт Виртуализация c. Объединение local и local-lvm (опционально).pdf"
   },
@@ -106,7 +101,6 @@ window.FILES = [
     pages: 3,
     size: 440583,
     type: "PDF",
-    place: "Юниоры",
     cover: "files/covers/06.jpg",
     file: "files/4. Подготовка виртуальной инфраструктуры a. На node1 создайте сетевой мост.pdf"
   },
@@ -123,7 +117,6 @@ window.FILES = [
     pages: 10,
     size: 1530675,
     type: "PDF",
-    place: "Юниоры",
     cover: "files/covers/07.jpg",
     file: "files/4. Подготовка виртуальной инфраструктуры b. Создайте виртуальную машину на базе ОС Alt Linux с именем SRV1 (ID 100).pdf"
   },
@@ -140,7 +133,6 @@ window.FILES = [
     pages: 11,
     size: 2529034,
     type: "PDF",
-    place: "Юниоры",
     cover: "files/covers/08.jpg",
     file: "files/4. Подготовка виртуальной инфраструктуры c. Создайте виртуальную машину на базе ОС Alt Linux с именем SRV2 (ID 101).pdf"
   },
@@ -157,7 +149,6 @@ window.FILES = [
     pages: 13,
     size: 2150634,
     type: "PDF",
-    place: "Юниоры",
     cover: "files/covers/09.jpg",
     file: "files/4. Подготовка виртуальной инфраструктуры d. Создайте виртуальную машину на базе Ideco NGFW с именем FW (ID 102).pdf"
   },
@@ -174,7 +165,6 @@ window.FILES = [
     pages: 9,
     size: 1535024,
     type: "PDF",
-    place: "Юниоры",
     cover: "files/covers/10.jpg",
     file: "files/5. Настройка сетевой инфраструктуры a. Настройка BM FW (ID 102).pdf"
   },
@@ -191,7 +181,6 @@ window.FILES = [
     pages: 4,
     size: 496430,
     type: "PDF",
-    place: "Юниоры",
     cover: "files/covers/11.jpg",
     file: "files/5. Настройка сетевой инфраструктуры b. Настройка ВМ SRV1 (ID 100) и SRV2 (ID 101).pdf"
   },
@@ -208,7 +197,6 @@ window.FILES = [
     pages: 9,
     size: 1286539,
     type: "PDF",
-    place: "Юниоры",
     cover: "files/covers/12.jpg",
     file: "files/5. Настройка сетевой инфраструктуры c. Настройка физической рабочей станции.pdf"
   },

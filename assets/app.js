@@ -4,11 +4,11 @@
  * править руками. Скрипт только показывает — ничего не скачивает, кроме миниатюр
  * и самих PDF по клику.
  *
- * Состояние фильтра живёт в адресе (#place=…&section=…&type=…&q=…&sort=…),
+ * Состояние фильтра живёт в адресе (#section=…&type=…&q=…&sort=…),
  * чтобы ссылку на подборку можно было отправить студенту.
  *
  * Контракт разметки:
- *   [data-chips="place|section|type"] — контейнеры групп переключателей;
+ *   [data-chips="section|type"] — контейнеры групп переключателей;
  *   [data-search]  — поле поиска, [data-clear] — очистка;
  *   [data-sort]    — выпадающий список порядка;
  *   [data-list]    — сюда собираются разделы и строки;
@@ -25,7 +25,7 @@
 
   var source = Array.isArray(window.FILES) ? window.FILES : null;
 
-  var state = { place: 'all', section: 'all', type: 'all', q: '', sort: 'order' };
+  var state = { section: 'all', type: 'all', q: '', sort: 'order' };
 
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var $$ = function (sel, ctx) {
@@ -84,7 +84,7 @@
     var raw = location.hash.replace(/^#/, '');
     if (!raw) return;
     var params = new URLSearchParams(raw);
-    ['place', 'section', 'type', 'sort'].forEach(function (key) {
+    ['section', 'type', 'sort'].forEach(function (key) {
       if (params.get(key)) state[key] = params.get(key);
     });
     if (params.has('q')) state.q = params.get('q') || '';
@@ -92,7 +92,6 @@
 
   function writeHash() {
     var params = new URLSearchParams();
-    if (state.place !== 'all') params.set('place', state.place);
     if (state.section !== 'all') params.set('section', state.section);
     if (state.type !== 'all') params.set('type', state.type);
     if (state.q) params.set('q', state.q);
@@ -125,23 +124,11 @@
   }
 
   function buildFilters(items) {
-    var places = [];
     var types = {};
 
     items.forEach(function (item) {
-      if (places.indexOf(item.place) === -1) places.push(item.place);
       types[item.type] = (types[item.type] || 0) + 1;
     });
-
-    var placeBox = $('[data-chips="place"]');
-    if (placeBox) {
-      placeBox.textContent = '';
-      placeBox.appendChild(makeChip('Все', 'all', 'place', String(items.length)));
-      places.forEach(function (place) {
-        var total = items.filter(function (item) { return item.place === place; }).length;
-        placeBox.appendChild(makeChip(place, place, 'place', String(total)));
-      });
-    }
 
     var sectionBox = $('[data-chips="section"]');
     if (sectionBox) {
@@ -220,6 +207,7 @@
 
     var part = document.createElement('span');
     part.className = 'row__part';
+
     part.textContent = 'Раздел ' + item.section + (item.letter ? ' · шаг ' + item.letter : '');
 
     [
@@ -234,7 +222,7 @@
 
     body.appendChild(title);
     body.appendChild(desc);
-    meta.insertBefore(part, meta.firstChild);
+    body.appendChild(part);
     body.appendChild(meta);
 
     var action = document.createElement('span');
@@ -296,7 +284,6 @@
     var words = norm(state.q) ? norm(state.q).split(' ') : [];
 
     var items = source.filter(function (item) {
-      if (state.place !== 'all' && item.place !== state.place) return false;
       if (state.section !== 'all' && String(item.section) !== String(state.section)) return false;
       if (state.type !== 'all' && item.type !== state.type) return false;
       if (!words.length) return true;
@@ -326,7 +313,7 @@
       btn.setAttribute('aria-pressed', String(String(state[kind]) === String(btn.dataset.value)));
     });
 
-    var active = state.place !== 'all' || state.section !== 'all' || state.type !== 'all' || !!state.q;
+    var active = state.section !== 'all' || state.type !== 'all' || !!state.q;
     var status = $('[data-status]');
     if (status) {
       status.textContent = items.length
@@ -361,7 +348,7 @@
   }
 
   function resetAll() {
-    state = { place: 'all', section: 'all', type: 'all', q: '', sort: 'order' };
+    state = { section: 'all', type: 'all', q: '', sort: 'order' };
     var input = $('[data-search]');
     if (input) input.value = '';
     var sort = $('[data-sort]');
@@ -422,7 +409,7 @@
   });
 
   window.addEventListener('hashchange', function () {
-    state = { place: 'all', section: 'all', type: 'all', q: '', sort: 'order' };
+    state = { section: 'all', type: 'all', q: '', sort: 'order' };
     readHash();
     if (search) search.value = state.q;
     if (sort) sort.value = state.sort;
