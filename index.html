@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5f1">
+<title>Сетевой диск — СиСА · Юниоры</title>
+<meta name="description" content="Учебные материалы по сборке стенда «Альт Виртуализация»: загрузочный диск, физическая и виртуальная инфраструктура, настройка сети. Категория «Юниоры».">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body data-app>
+
+<a class="skip" href="#files">К списку файлов</a>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.5 7.5h6l1.7 2h9.3v9a1.5 1.5 0 0 1-1.5 1.5H4.9a1.4 1.4 0 0 1-1.4-1.4V7.5Z"/>
+          <path d="M3.5 7.5V5.9c0-.8.6-1.4 1.4-1.4h3.8l1.6 1.7"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__title">netsys_drive</span>
+        <span class="brand__sub">сетевой диск · сетевые технологии</span>
+      </span>
+    </a>
+
+    <div class="topbar__meta">
+      <span class="topbar__count"><b data-count="files">12</b> <span data-count-word>файлов</span></span>
+      <a class="topbar__link" href="https://itsliventsev.github.io/netsys_trainer/" target="_blank" rel="noopener">тренажёры&nbsp;↗</a>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="intro">
+    <div class="intro__head">
+      <p class="kicker">РЧ2027 · СиСА</p>
+      <h1>Сетевой диск</h1>
+      <p class="intro__lede">
+        Пошаговые инструкции по сборке стенда на «Альт Виртуализации»: от загрузочной
+        флешки до проверки шлюза и рабочей станции. Файлы открываются сразу в браузере,
+        скачивать не обязательно.
+      </p>
+    </div>
+
+    <dl class="stats" aria-label="Сводка по материалам">
+      <div class="stats__item">
+        <dt>файлов</dt>
+        <dd data-count="files">12</dd>
+      </div>
+      <div class="stats__item">
+        <dt>страниц</dt>
+        <dd data-count="pages">82</dd>
+      </div>
+      <div class="stats__item">
+        <dt>объём</dt>
+        <dd data-count="size">12,5 МБ</dd>
+      </div>
+      <div class="stats__item">
+        <dt>обновлено</dt>
+        <dd class="stats__date">7 дек 2026</dd>
+      </div>
+    </dl>
+  </section>
+
+  <div class="layout">
+
+    <aside class="rail" aria-label="Фильтры">
+      <div class="rail__group">
+        <h2 class="rail__title">Категория</h2>
+        <div class="place">
+          <span class="place__mark">Ю</span>
+          <span class="place__text">
+            <span class="place__name">Юниоры</span>
+            <span class="place__meta"><span data-count="files">12</span> файлов · РЧ2027</span>
+          </span>
+        </div>
+        <p class="rail__note">Другие категории появятся, когда будут материалы.</p>
+      </div>
+
+      <div class="rail__group">
+        <h2 class="rail__title">Раздел программы</h2>
+        <div class="rail__list" data-chips="section"></div>
+      </div>
+
+      <div class="rail__group">
+        <h2 class="rail__title">Формат</h2>
+        <div class="rail__list" data-chips="type"></div>
+      </div>
+    </aside>
+
+    <section class="content" id="files">
+
+      <div class="toolbar">
+        <div class="search">
+          <svg class="search__icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <label class="search__label" for="q">Поиск по названию, разделу и тегам</label>
+          <input class="search__input" id="q" type="search" placeholder="Поиск: SRV1, мост, scp…" autocomplete="off" data-search>
+          <button class="search__clear" type="button" data-clear hidden>Очистить</button>
+          <kbd class="search__key" aria-hidden="true">/</kbd>
+        </div>
+
+        <label class="select">
+          <span class="select__label">Сортировка</span>
+          <select data-sort>
+            <option value="order">по программе</option>
+            <option value="date">по дате</option>
+            <option value="size">по размеру</option>
+            <option value="title">по названию</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="listbar">
+        <p class="status" data-status aria-live="polite">Показано: 12 из 12</p>
+        <button class="reset" type="button" data-reset hidden>Сбросить фильтры</button>
+      </div>
+
+      <p class="loading" data-loading hidden></p>
+
+      <div class="groups" data-list></div>
+
+      <div class="empty" data-empty hidden>
+        <p class="empty__title">Под эти условия ничего не подошло</p>
+        <p class="empty__text">Попробуйте другой запрос или снимите фильтры — в каталоге
+          <span data-count="files">12</span> файлов категории «Юниоры».</p>
+        <button class="btn" type="button" data-reset>Показать все файлы</button>
+      </div>
+
+    </section>
+  </div>
+
+  <footer class="foot">
+    <p>
+      Материалы: Кирилл Ливенцев · РЧ2027 «Системное и сетевое администрирование (Юниоры)».
+      PDF открывается в новой вкладке, скачивание — кнопкой в просмотрщике браузера.
+    </p>
+    <p class="foot__links">
+      <a href="https://itsliventsev.github.io/" target="_blank" rel="noopener">itsliventsev.github.io</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://itsliventsev.github.io/netsys_trainer/" target="_blank" rel="noopener">тренажёры по сетевым технологиям</a>
+    </p>
+  </footer>
+</main>
+
+<script src="data/files.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
