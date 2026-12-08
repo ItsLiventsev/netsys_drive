@@ -130,19 +130,24 @@
       types[item.type] = (types[item.type] || 0) + 1;
     });
 
-    var sectionBox = $('[data-chips="section"]');
-    if (sectionBox) {
-      sectionBox.textContent = '';
-      sectionBox.appendChild(makeChip('Все разделы', 'all', 'section'));
+    var sectionSelect = $('[data-section]');
+    if (sectionSelect) {
+      sectionSelect.textContent = '';
+      var all = document.createElement('option');
+      all.value = 'all';
+      all.textContent = 'Все разделы · ' + items.length;
+      sectionSelect.appendChild(all);
       var seen = {};
       items.slice().sort(byOrder).forEach(function (item) {
         if (seen[item.section]) return;
         seen[item.section] = true;
         var total = items.filter(function (other) { return other.section === item.section; }).length;
-        sectionBox.appendChild(
-          makeChip(item.section + '. ' + (item.sectionShort || item.sectionTitle), String(item.section), 'section', String(total))
-        );
+        var option = document.createElement('option');
+        option.value = String(item.section);
+        option.textContent = item.section + '. ' + (item.sectionShort || item.sectionTitle) + ' · ' + total;
+        sectionSelect.appendChild(option);
       });
+      sectionSelect.value = String(state.section);
     }
 
     var typeBox = $('[data-chips="type"]');
@@ -335,6 +340,12 @@
 
   function updateCounts() {
     if (!source) return;
+    var latest = source.reduce(function (max, item) {
+      return !max || String(item.date) > max ? String(item.date) : max;
+    }, '');
+    $$('[data-updated]').forEach(function (el) {
+      if (latest) el.textContent = formatDate(latest);
+    });
     var pages = source.reduce(function (sum, item) { return sum + item.pages; }, 0);
     var bytes = source.reduce(function (sum, item) { return sum + item.size; }, 0);
     $$('[data-count="files"]').forEach(function (el) { el.textContent = String(source.length); });
@@ -353,6 +364,8 @@
     if (input) input.value = '';
     var sort = $('[data-sort]');
     if (sort) sort.value = 'order';
+    var sections = $('[data-section]');
+    if (sections) sections.value = 'all';
     writeHash();
     render();
   }
@@ -389,6 +402,15 @@
     });
   }
 
+  var sectionSelect = $('[data-section]');
+  if (sectionSelect) {
+    sectionSelect.addEventListener('change', function () {
+      state.section = sectionSelect.value;
+      writeHash();
+      render();
+    });
+  }
+
   var sort = $('[data-sort]');
   if (sort) {
     sort.addEventListener('change', function () {
@@ -413,6 +435,7 @@
     readHash();
     if (search) search.value = state.q;
     if (sort) sort.value = state.sort;
+    if (sectionSelect) sectionSelect.value = String(state.section);
     render();
   });
 
