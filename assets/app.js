@@ -248,6 +248,11 @@
 
   /* ---------- Сборка списка ---------- */
 
+  function noteTemplate(id) {
+    var node = document.getElementById(id);
+    return node && node.tagName === 'TEMPLATE' ? node : null;
+  }
+
   function buildGroup(section, items) {
     var group = document.createElement('section');
     group.className = 'group';
@@ -282,6 +287,8 @@
     return group;
   }
 
+  var noteOpen = false;
+
   function render() {
     var box = $('[data-list]');
     if (!box || !source) return;
@@ -311,6 +318,13 @@
     });
     order.forEach(function (section) {
       box.appendChild(buildGroup(section, groups[section]));
+      if (Number(section) === 5 && noteTemplate('note-5-6')) {
+        box.appendChild(noteTemplate('note-5-6').content.cloneNode(true));
+      }
+    });
+
+    box.querySelectorAll('[data-note]').forEach(function (details) {
+      details.open = noteOpen;
     });
 
     activeChips().forEach(function (btn) {
@@ -419,6 +433,13 @@
       render();
     });
   }
+
+  document.addEventListener('toggle', function (event) {
+    var target = event.target;
+    if (target instanceof Element && target.hasAttribute('data-note')) {
+      noteOpen = target.open;
+    }
+  }, true);
 
   document.addEventListener('keydown', function (event) {
     if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;

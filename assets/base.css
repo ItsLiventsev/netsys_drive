@@ -781,6 +781,143 @@ svg { flex: 0 0 auto; }
 
 .row__link:hover .row__open svg { transform: translateX(2px); }
 
+/* ==========================================================================
+   Памятка между разделами: тихая, свёрнутая, раскрывается по клику
+   ========================================================================== */
+.note {
+  margin-block: 2px;
+}
+
+.note__box {
+  border: 1px dashed var(--line-2);
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--muted);
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.note__box:hover { background: color-mix(in srgb, var(--surface) 55%, transparent); }
+
+.note__box[open] {
+  border-style: solid;
+  border-color: var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  color: var(--ink-2);
+}
+
+.note__summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.8125rem;
+}
+
+.note__summary::-webkit-details-marker { display: none; }
+
+.note__kicker {
+  padding: 1px 7px;
+  border-radius: var(--r-pill);
+  background: var(--sunk);
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.note__box[open] .note__kicker { background: var(--accent-soft); color: var(--accent); }
+
+.note__title { color: var(--ink-2); font-weight: 500; }
+
+.note__box[open] .note__title { color: var(--ink); }
+
+.note__hint {
+  color: var(--faint);
+  font-size: 0.75rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note__caret {
+  width: 14px;
+  height: 14px;
+  margin-left: auto;
+  color: var(--faint);
+  transition: transform var(--dur) var(--ease);
+}
+
+.note__box[open] .note__caret { transform: rotate(180deg); }
+
+.note__body {
+  padding: 2px 14px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.note__body p { margin: 0 0 10px; }
+
+.note__body p:first-child { margin-top: 12px; }
+
+.note__lead { color: var(--ink-2); }
+
+.note__steps {
+  margin: 0 0 10px;
+  padding-left: 20px;
+  display: grid;
+  gap: 10px;
+}
+
+.note__steps > li::marker {
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.note__steps p { margin: 0 0 8px; }
+
+.note__body code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--sunk);
+  font-family: var(--mono);
+  font-size: 0.8125em;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.note__code {
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--sunk);
+  overflow-x: auto;
+}
+
+.note__code code {
+  display: block;
+  padding: 0;
+  background: none;
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: var(--ink);
+  white-space: pre;
+}
+
+.note__foot {
+  margin: 12px 0 0 !important;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--faint);
+  font-size: 0.75rem;
+}
+
 /* Пустой результат */
 .empty {
   padding: 28px 24px;
@@ -886,6 +1023,9 @@ svg { flex: 0 0 auto; }
   }
 
   .row__thumb { width: 56px; }
+
+  .note__hint { display: none; }
+  .note__body { padding-inline: 12px; }
 
   .row__num { font-size: 0.75rem; }
   .row__title { font-size: 0.9375rem; }
