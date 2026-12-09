@@ -131,6 +131,59 @@
       </noscript>
       <p class="loading" data-loading hidden></p>
 
+      <!-- Памятка между разделами 5 и 6: вставляется в список скриптом -->
+      <template id="note-5-6">
+        <section class="note" aria-labelledby="note-5-6-title">
+          <details class="note__box" data-note>
+            <summary class="note__summary">
+              <span class="note__kicker">памятка</span>
+              <span class="note__title" id="note-5-6-title">Проверка выхода в интернет с SRV1</span>
+              <span class="note__hint">если ping 8.8.8.8 не отвечает</span>
+              <svg class="note__caret" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+
+            <div class="note__body">
+              <p class="note__lead">
+                С самого начала приходим и проверяем выход в интернет с SRV1 — <code>ping 8.8.8.8</code>.
+                Если ответа нет, смотрим ниже.
+              </p>
+
+              <p>
+                На SRV1 настраиваем <b>первый</b> сетевой адаптер (тот, что идёт в vmbr0) в локальную сеть:
+                <code>192.168.N.2</code> — важно именно <b>2</b>.
+              </p>
+
+              <ol class="note__steps">
+                <li>
+                  <p>В настройках виртуальной машины со стороны «Альт Виртуализации» (веб-интерфейс, где
+                  настраиваются ВМ) у каждой ноды — SRV1 и SRV2 — проверяем и <b>добавляем</b> сетевые адаптеры.
+                  На каждой виртуальной машине должно быть <b>два сетевых адаптера</b>: во вкладке «Оборудование»
+                  добавляем второе «сетевое устройство». Первое идёт на vmbr0, второе — на vmbr1.</p>
+                </li>
+                <li>
+                  <p>В самом «Альте», внутри виртуальной машины, появился <b>второй сетевой адаптер</b>.
+                  Проверяем командой <code>ip -c a</code>.</p>
+                </li>
+                <li>
+                  <p>Для настройки интернета напрямую смотрим название второго (только что созданного) интерфейса
+                  и подставляем его вместо <code>название_интерфейса_нового</code>:</p>
+                  <pre class="note__code"><code>mkdir /etc/net/ifaces/название_интерфейса_нового
+cp /etc/net/ifaces/настроенный_сетевой_адаптер/options /etc/net/ifaces/название_интерфейса_нового/options
+
+mcedit /etc/net/ifaces/название_интерфейса_нового/options</code></pre>
+                  <p>В файле меняем <code>static</code> на <code>dhcp</code>, затем:</p>
+                  <pre class="note__code"><code>systemctl restart network
+ip -c a</code></pre>
+                </li>
+              </ol>
+
+              <p class="note__foot">Команды выполняются под root. Названия интерфейсов подставляйте свои —
+                они видны в выводе <code>ip -c a</code>.</p>
+            </div>
+          </details>
+        </section>
+      </template>
+
       <div class="groups" data-list></div>
 
       <div class="empty" data-empty hidden>
