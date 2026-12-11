@@ -973,6 +973,117 @@ svg { flex: 0 0 auto; }
 
 .foot__links span { margin: 0 6px; }
 
+/* Категории: вместо одной карточки — список, переключение которых
+   меняет состав каталога. Подписи считаются из data/files.js. */
+.places { display: grid; gap: 8px; }
+
+.place {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  appearance: none;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.place:hover { border-color: var(--line-2); }
+
+.place[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.place[aria-pressed="true"] .place__mark {
+  background: var(--accent);
+  color: #f8f7f2;
+}
+
+.place[aria-pressed="true"] .place__meta { color: var(--accent-hover); }
+
+/* Внутренняя страница внутри категории «Студенты» */
+
+.group--plain { padding-top: 2px; }
+
+.group__kicker {
+  margin: 0 0 8px;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.group--plain .group__head { margin-bottom: 12px; }
+
+.guide-cards { display: grid; gap: 10px; }
+
+.guide-card {
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+.guide-card__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.guide-card__type {
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.guide-card__date {
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+}
+
+.guide-card__title {
+  font-size: 1.25rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.guide-card__desc {
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-list li {
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background: var(--sunk);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+}
+
+.guide-card__open { justify-self: start; }
+
 /* ==========================================================================
    Адаптив
    ========================================================================== */
