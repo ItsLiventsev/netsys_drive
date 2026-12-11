@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f5f1">
-<title>Сетевой диск — СиСА · Юниоры</title>
-<meta name="description" content="Учебные материалы по сборке стенда «Альт Виртуализация»: загрузочный диск, инфраструктура, сеть, NTP, DNS, DHCP, база данных, Zabbix, веб-приложения. Категория «Юниоры».">
+<title>Сетевой диск — СиСА</title>
+<meta name="description" content="Учебные материалы СиСА: пошаговые инструкции по сборке стенда «Альт Виртуализация» и руководство по оформлению отчёта по производственной практике.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/base.css">
 </head>
@@ -29,7 +29,7 @@
     </a>
 
     <div class="topbar__meta">
-      <span class="topbar__count"><b data-count="files">24</b> <span data-count-word>файлов</span></span>
+      <span class="topbar__count"><b data-count="files">24</b> <span data-count-word>файла</span></span>
       <a class="topbar__link" href="https://itsliventsev.github.io/netsys_trainer/" target="_blank" rel="noopener">тренажёры&nbsp;↗</a>
     </div>
   </div>
@@ -42,9 +42,9 @@
       <p class="kicker">РЧ2027 · СиСА</p>
       <h1>Сетевой диск</h1>
       <p class="intro__lede">
-        Пошаговые инструкции по сборке стенда на «Альт Виртуализации»: от загрузочной
-        флешки и настройки сети до DNS, DHCP, баз данных, мониторинга и веб-приложений.
-        Файлы открываются сразу в браузере, скачивать не обязательно.
+        Учебные материалы СиСА: пошаговые инструкции по сборке стенда на «Альт
+        Виртуализации» (категория «Юниоры») и руководства для студентов (категория
+        «Студенты»). PDF-файлы открываются сразу в браузере — скачивать не обязательно.
       </p>
     </div>
 
@@ -73,17 +73,16 @@
     <aside class="rail" aria-label="Фильтры">
       <div class="rail__group">
         <h2 class="rail__title">Категория</h2>
-        <div class="place">
-          <span class="place__mark">Ю</span>
-          <span class="place__text">
-            <span class="place__name">Юниоры</span>
-            <span class="place__meta"><span data-count="files">24</span> файлов · РЧ2027</span>
-          </span>
-        </div>
-        <p class="rail__note">Другие категории появятся, когда будут материалы.</p>
+        <div class="places" data-categories></div>
+        <p class="rail__note">Категория определяет состав списка: инструкции по стенду — или материалы для студентов.</p>
       </div>
 
-      <div class="rail__group">
+      <div class="rail__group" data-subcategory-group hidden>
+        <h2 class="rail__title">Подкатегория</h2>
+        <div class="rail__list" data-chips="subcategory"></div>
+      </div>
+
+      <div class="rail__group" data-section-group>
         <h2 class="rail__title">Раздел программы</h2>
         <label class="rail__select">
           <span class="rail__select-label">Раздел программы</span>
@@ -93,7 +92,7 @@
         <p class="rail__note">От загрузочного диска до веб-приложений и мониторинга.</p>
       </div>
 
-      <div class="rail__group">
+      <div class="rail__group" data-type-group>
         <h2 class="rail__title">Формат</h2>
         <div class="rail__list" data-chips="type"></div>
       </div>
@@ -110,7 +109,7 @@
           <kbd class="search__key" aria-hidden="true">/</kbd>
         </div>
 
-        <label class="select">
+        <label class="select" data-sort-group>
           <span class="select__label">Сортировка</span>
           <select data-sort>
             <option value="order">по программе</option>
@@ -189,7 +188,7 @@ ip -c a</code></pre>
       <div class="empty" data-empty hidden>
         <p class="empty__title">Под эти условия ничего не подошло</p>
         <p class="empty__text">Попробуйте другой запрос или снимите фильтры — в каталоге
-          <span data-count="files">24</span> файла категории «Юниоры».</p>
+          <span data-count="files">24</span> файла.</p>
         <button class="btn" type="button" data-reset>Показать все файлы</button>
       </div>
 
@@ -198,7 +197,7 @@ ip -c a</code></pre>
 
   <footer class="foot">
     <p>
-      Материалы: Кирилл Ливенцев · РЧ2027 «Системное и сетевое администрирование (Юниоры)».
+      Материалы: Кирилл Ливенцев · РЧ2027 «Системное и сетевое администрирование».
       PDF открывается в новой вкладке, скачивание — кнопкой в просмотрщике браузера.
     </p>
     <p class="foot__links">
