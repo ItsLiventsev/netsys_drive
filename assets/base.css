@@ -1,11 +1,11 @@
 /* ==========================================================================
-   netsys_drive — сетевой диск с учебными материалами
+   netsys_drive — хранилище учебных материалов
    base.css: токены, сброс, шапка, каталог, строки файлов, адаптив.
 
-   Язык тот же, что у itsliventsev.github.io: тёплая светлая подложка,
-   белые карточки, один глиняный акцент, Golos Text в интерфейсе и
-   JetBrains Mono для номеров и меток. Никаких градиентных «ИИ-обложек»,
-   границы — волосяные, тени — одна на карточку.
+   Язык тот же, что у itsliventsev.github.io («Чёрно-белый класс»): почти
+   белая подложка #fafaf7, белые карточки, графитовые чернила, один
+   стальной акцент и мягкие тона. Golos Text в интерфейсе и JetBrains Mono
+   для номеров и меток. Границы — волосяные, тени — одна на карточку.
    ========================================================================== */
 
 /* ——— Шрифты (self-hosted, SIL OFL) ——— */
@@ -45,36 +45,36 @@
 :root {
   color-scheme: light;
 
-  --paper: #f6f5f1;
+  --paper: #fafaf7;
   --surface: #ffffff;
-  --sunk: #f1f0ea;
-  --ink: #17160f;
-  --ink-2: #37352d;
-  --muted: #5f5c53;
-  --faint: #78756b;
-  --line: #e4e2da;
-  --line-2: #d3d0c6;
+  --sunk: #f1f0eb;
+  --ink: #161616;
+  --ink-2: #3a3a3a;
+  --muted: #626262;
+  --faint: #626262;
+  --line: #e7e5df;
+  --line-2: #cfcdc5;
 
-  --accent: #a8391d;
-  --accent-hover: #8a2d15;
-  --accent-soft: #fbe7dc;
+  --accent: #2f5b74;
+  --accent-hover: #23485c;
+  --accent-soft: #e1ecf1;
 
-  --ok: #236a45;
-  --ok-soft: #e3efe7;
+  --ok: #2c7450;
+  --ok-soft: #e4efe7;
 
   --font: "Golos Text", "PT Sans", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
 
-  --r-sm: 6px;
-  --r-md: 10px;
-  --r-lg: 14px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
   --r-pill: 999px;
 
-  --shadow-1: 0 1px 2px rgba(23, 22, 15, 0.06);
-  --shadow-2: 0 2px 4px rgba(23, 22, 15, 0.04), 0 16px 32px -24px rgba(23, 22, 15, 0.45);
+  --shadow-1: 0 1px 2px rgba(22, 22, 22, 0.04), 0 6px 22px rgba(22, 22, 22, 0.06);
+  --shadow-2: 0 20px 44px -24px rgba(22, 22, 22, 0.26);
 
-  --max: 1180px;
-  --gutter: clamp(16px, 4vw, 32px);
+  --max: 1240px;
+  --gutter: clamp(16px, 4vw, 40px);
   --dur: 160ms;
   --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
 }

@@ -406,10 +406,10 @@ window.FILES = [
 window.CATEGORIES = [
   {
     id: "juniors",
-    name: "Юниоры",
-    mark: "Ю",
-    kicker: "РЧ2027 · СиСА",
-    metaNote: "РЧ2027",
+    name: "Инструкции",
+    mark: "И",
+    kicker: "учебные материалы",
+    metaNote: "учебные файлы",
     description: "Пошаговые инструкции по сборке стенда «Альт Виртуализация»."
   },
   {

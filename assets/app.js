@@ -27,7 +27,7 @@
 
   var categories = Array.isArray(window.CATEGORIES) && window.CATEGORIES.length
     ? window.CATEGORIES
-    : [{ id: 'juniors', name: 'Юниоры', mark: 'Ю', kicker: 'РЧ2027 · СиСА', subcategories: [] }];
+    : [{ id: 'juniors', name: 'Инструкции', mark: 'И', kicker: 'учебные материалы', subcategories: [] }];
 
   var state = {
     category: categories[0].id,
