@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="report.css">
 </head>
 <body data-app>
+<div class="read-progress" aria-hidden="true"><span data-guide-top></span></div>
 
 <a class="skip" href="#main">К содержанию руководства</a>
 
@@ -82,6 +83,11 @@
 
     <aside class="guide-toc" aria-label="Содержание руководства">
       <p class="guide-toc__title">В этом руководстве</p>
+      <div class="guide-progress" data-guide-progress>
+        <div class="guide-progress__head"><span>Прочитано</span><strong data-guide-pct>0%</strong></div>
+        <div class="guide-progress__track" aria-hidden="true"><span data-guide-bar></span></div>
+        <button type="button" class="guide-progress__reset" data-guide-reset>Сбросить прогресс</button>
+      </div>
       <nav>
         <a href="#start">С чего начать</a>
         <a href="#structure">Как устроен отчёт</a>
@@ -955,5 +961,84 @@
 
 </main>
 
+<script>
+(function () {
+  'use strict';
+  var KEY = 'itsliventsev-report-guide-progress';
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.guide-section[id]'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('.guide-toc a[href^="#"]'));
+  var bar = document.querySelector('[data-guide-bar]');
+  var top = document.querySelector('[data-guide-top]');
+  var pct = document.querySelector('[data-guide-pct]');
+  var reset = document.querySelector('[data-guide-reset]');
+  var maxPct = 0, activeId = '';
+  function percent() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    if (max <= 0) return 0;
+    return Math.max(0, Math.min(100, Math.round((window.scrollY / max) * 100)));
+  }
+  function render(p, id) {
+    if (bar) bar.style.width = p + '%';
+    if (top) top.style.width = p + '%';
+    if (pct) pct.textContent = p + '%';
+    if (id && id !== activeId) {
+      activeId = id;
+      links.forEach(function (link) {
+        var on = link.getAttribute('href') === '#' + id;
+        if (on) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
+      });
+    }
+  }
+  function markRead() {
+    links.forEach(function (link) {
+      var id = link.getAttribute('href').slice(1);
+      var el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top < window.innerHeight * 0.55) link.classList.add('is-read');
+    });
+  }
+  function save(p) {
+    maxPct = Math.max(maxPct, p);
+    try { localStorage.setItem(KEY, JSON.stringify({ pct: maxPct, hash: activeId })); } catch (_) {}
+    markRead();
+  }
+  function update() {
+    var p = percent();
+    var current = sections[0] ? sections[0].id : '';
+    sections.forEach(function (sec) { if (sec.getBoundingClientRect().top <= 140) current = sec.id; });
+    render(p, current);
+    save(p);
+  }
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (saved && Number.isFinite(Number(saved.pct)) && saved.pct > 0) {
+      maxPct = Math.max(0, Math.min(100, Number(saved.pct)));
+      if (pct) pct.textContent = maxPct + '%';
+      if (bar) bar.style.width = maxPct + '%';
+      if (top) top.style.width = maxPct + '%';
+    }
+  } catch (_) {}
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () { ticking = false; update(); });
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  if (reset) reset.addEventListener('click', function () {
+    try { localStorage.removeItem(KEY); } catch (_) {}
+    links.forEach(function (link) { link.classList.remove('is-read'); link.removeAttribute('aria-current'); });
+    activeId = ''; maxPct = 0;
+    var rootEl = document.documentElement;
+    var prevBehavior = rootEl.style.scrollBehavior;
+    rootEl.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    rootEl.style.scrollBehavior = prevBehavior;
+    render(0, '');
+    markRead();
+  });
+  update();
+})();
+</script>
 </body>
 </html>
